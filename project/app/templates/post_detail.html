@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ object.title }} — My Django CMS{% endblock %}
+
+{% block content %}
+  <article style="max-width:900px;margin:0 auto; background:transparent; padding:18px;">
+    <header style="margin-bottom:18px;">
+      <h1 style="margin:0;font-size:2rem">{{ object.title }}</h1>
+      <div style="display:flex;gap:12px;align-items:center;margin-top:8px;color:var(--muted)">
+        <div class="avatar">{{ object.author.username|slice:":1"|upper }}</div>
+        <div>
+          <div style="font-weight:700">{{ object.author.get_full_name|default:object.author.username }}</div>
+          <div class="muted">{{ object.created|date:"F j, Y" }} • {{ object.created|time:"P" }}</div>
+        </div>
+      </div>
+    </header>
+
+    <section style="background:var(--card); padding:22px; border-radius:12px; box-shadow:0 12px 32px rgba(2,6,23,0.06);">
+      <div style="line-height:1.8; font-size:1rem; color:var(--text)">
+        {{ object.body|linebreaks|safe }}
+      </div>
+    </section>
+
+    <div style="margin-top:18px; display:flex; justify-content:space-between;align-items:center">
+      <a class="btn" href="{% url 'postlist' %}">← Back to list</a>
+      <div class="muted">Share • Bookmark</div>
+    </div>
+  </article>
+{% endblock %}

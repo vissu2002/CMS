@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}All Posts — My Django CMS{% endblock %}
+
+{% block content %}
+  <div class="top-row">
+    <div>
+      <h2 style="margin:0;font-size:1.6rem">All Posts</h2>
+      <p class="muted" style="margin-top:6px">Latest posts from your site — click a title to open the full post.</p>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <a class="btn" href="{% url 'admin:index' %}">Admin</a>
+      {% if user.is_authenticated %}
+        <a class="btn" href="{% url 'logout' %}">Logout</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="grid" role="list">
+    {% for post in posts %}
+      <article class="card" role="listitem">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+          <div>
+            <h2><a href="{% url 'postdetail' slug=post.slug %}">{{ post.title }}</a></h2>
+            <div class="meta">
+              <div class="author">
+                <div class="avatar">{{ post.author.username|slice:":1"|upper }}</div>
+                <div>
+                  <div style="font-weight:600">{{ post.author.get_full_name|default:post.author.username }}</div>
+                  <div class="muted">{{ post.created|date:"F j, Y" }} • {{ post.created|naturaltime }}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {% if post.body %}
+          <p class="excerpt">{{ post.body|truncatewords:28|safe }}</p>
+        {% endif %}
+
+        <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center">
+          <span class="muted">Category: {{ post.category.name|default:"General" }}</span>
+          <a href="{% url 'postdetail' slug=post.slug %}" style="text-decoration:none;font-weight:700;color:var(--accent)">Read →</a>
+        </div>
+      </article>
+    {% empty %}
+      <p class="muted">No posts available. Create one in <a href="{% url 'admin:index' %}">admin</a>.</p>
+    {% endfor %}
+  </div>
+{% endblock %}
